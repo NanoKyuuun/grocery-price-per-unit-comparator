@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Per Unit Comparator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Price Per Unit Comparator</h1>
+  <p class="subtitle">Which box is the better deal?</p>
+
+  <form id="compare-form" novalidate>
+    <div id="rows"></div>
+
+    <p id="class-note" class="note" hidden></p>
+
+    <div class="actions">
+      <button type="submit" class="primary">Compare</button>
+      <button type="button" id="reset" class="secondary">Reset</button>
+    </div>
+  </form>
+
+  <p id="sr-result" role="status" aria-live="polite" class="visually-hidden"></p>
+</main>
+<template id="row-template">
+  <fieldset class="product">
+    <legend><span class="product-label">Product</span></legend>
+    <div class="field name-field">
+      <label>Name
+        <input type="text" class="name" placeholder="e.g. Cheerios" maxlength="40">
+      </label>
+    </div>
+    <div class="field">
+      <label>Price ($)
+        <input type="number" class="price" inputmode="decimal" min="0" step="any" placeholder="0.00" required>
+      </label>
+    </div>
+    <div class="field pair">
+      <label>Quantity
+        <input type="number" class="qty" inputmode="decimal" min="0" step="any" placeholder="0" required>
+      </label>
+      <label>Unit
+        <select class="unit">
+          <option>oz</option><option>g</option><option>kg</option>
+          <option>lb</option><option>L</option><option>mL</option><option>count</option>
+        </select>
+      </label>
+    </div>
+    <p class="result" aria-live="polite"><span class="ppu">&mdash;</span></p>
+    <p class="error" hidden></p>
+  </fieldset>
+</template>
+<script src="app.js"></script>
+</body>
+</html>

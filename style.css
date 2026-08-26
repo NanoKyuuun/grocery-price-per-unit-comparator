@@ -1,0 +1,110 @@
+:root {
+  --ink: #1c2430;
+  --muted: #5b6672;
+  --line: #d7dde4;
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --green: #15803d;
+  --green-bg: #ecfdf3;
+  --red: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+main { max-width: 480px; margin: 0 auto; }
+
+h1 { font-size: 1.35rem; margin: 8px 0 2px; }
+.subtitle { margin: 0 0 16px; color: var(--muted); }
+
+.product {
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 12px;
+  margin: 0 0 12px;
+  min-width: 0;
+}
+.product.winner { border-color: var(--green); background: var(--green-bg); }
+
+legend, .product-label { font-weight: 600; }
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.field input, .field select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  font-size: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+}
+.field input:focus-visible, .field select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.result { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+.ppu {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+}
+.badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.error { margin: 8px 0 0; color: var(--red); font-size: 0.85rem; }
+
+.note {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+.actions { display: flex; gap: 10px; }
+button {
+  flex: 1;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.primary { background: var(--ink); color: #fff; }
+.secondary { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.secondary:hover { background: #eaedf0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
